@@ -1,6 +1,7 @@
 name = "aoc_2026"
 version = "1.0.0"
 target = "erlang"
+gleam = ">= 1.19.0"
 
 [dependencies]
 argv = ">= 1.1.0 and < 2.0.0"

@@ -4,7 +4,20 @@ A minimal Advent of Code 2026 project in Gleam.
 
 ## Getting started
 
-Install [Gleam](https://gleam.run/getting-started/installing/) and Erlang/OTP.
+On CachyOS/Arch Linux, run:
+
+```sh
+./prime.sh
+```
+
+This installs missing Gleam, Erlang/OTP, and Rebar3 tools using `pacman`
+(prompting for sudo when necessary), downloads project dependencies, and builds
+the project. It can be rerun and works from any directory.
+
+On other Linux distributions, install
+[Gleam](https://gleam.run/getting-started/installing/) 1.19 or newer, Erlang/OTP,
+and Rebar3 first, then run `./prime.sh`.
+
 Run these commands from the project root:
 
 ```sh
