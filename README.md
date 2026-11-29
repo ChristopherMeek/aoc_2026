@@ -1,2 +1,51 @@
 # aoc_2026
-Advent of Code 2026
+
+A minimal Advent of Code 2026 project in Gleam.
+
+## Getting started
+
+Install [Gleam](https://gleam.run/getting-started/installing/) and Erlang/OTP.
+Run these commands from the project root:
+
+```sh
+gleam run -- 1       # Run Day 1
+gleam test           # Run all tests
+gleam format --check
+gleam build
+```
+
+Gleam downloads dependencies automatically on the first build or test.
+Running without a day, with an unsupported day, or with extra arguments prints
+a usage message.
+
+## Layout
+
+```text
+src/
+  aoc_2026.gleam         # CLI entry point and day dispatch
+  common/input.gleam     # Input reading; add shared helpers here
+  day_01/
+    input.txt           # Replace with your downloaded Day 1 input
+    solution.gleam      # Pure solve(input) returning both answers as strings
+test/
+  aoc_2026_test.gleam    # Standard gleeunit runner and dispatch tests
+  common/input_test.gleam
+  day_01/solution_test.gleam
+```
+
+Tests use the standard Gleam `test/` layout, mirroring the production modules.
+Public test functions end in `_test` and are discovered by `gleam test`.
+For TDD, put sample inputs directly in your tests and call `solution.solve`
+without file I/O. Day 1 currently returns `TODO` for both parts; replace its
+placeholder test and implementation once the puzzle is available.
+
+## Adding a day
+
+1. Create `src/day_02/solution.gleam` and `src/day_02/input.txt`.
+2. Add tests in `test/day_02/solution_test.gleam`.
+3. Import the solution in `src/aoc_2026.gleam`, add a `["2"]` dispatch arm
+   following Day 1, and update the available-days message.
+4. Run `gleam test`, then `gleam run -- 2`.
+
+Keep reusable parsing or other helpers under `src/common/`, with corresponding
+tests under `test/common/`.
