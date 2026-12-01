@@ -18,6 +18,20 @@ On other Linux distributions, install
 [Gleam](https://gleam.run/getting-started/installing/) 1.19 or newer, Erlang/OTP,
 and Rebar3 first, then run `./prime.sh`.
 
+On Windows, run from PowerShell:
+
+```powershell
+.\prime.ps1
+```
+
+The script installs missing tools with [Scoop](https://scoop.sh/), installing
+Scoop for the current user if needed, then downloads dependencies and builds.
+It installs Git if needed for Scoop updates, updates Scoop's package metadata
+when tools are missing, and can be rerun from any directory. Scoop requires
+PowerShell 5 or newer and an execution policy that permits scripts. If needed,
+start it with `powershell -ExecutionPolicy Bypass -File .\prime.ps1`. Use a
+non-administrator PowerShell when installing Scoop.
+
 Run these commands from the project root:
 
 ```sh

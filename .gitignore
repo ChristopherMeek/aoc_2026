@@ -2,3 +2,6 @@
 *.ez
 /build
 erl_crash.dump
+
+# Advent of Code puzzle inputs
+**/input.txt

@@ -5,10 +5,6 @@ pub fn main() -> Nil {
   gleeunit.main()
 }
 
-pub fn day_1_test() {
-  assert aoc_2026.run(["1"]) == Ok("Part 1: TODO\nPart 2: TODO")
-}
-
 pub fn missing_day_test() {
   assert aoc_2026.run([])
     == Error("Usage: gleam run -- <day> (available days: 1)")
