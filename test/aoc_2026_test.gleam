@@ -10,11 +10,6 @@ pub fn missing_day_test() {
     == Error("Usage: gleam run -- <day> (available days: 1)")
 }
 
-pub fn unknown_day_test() {
-  assert aoc_2026.run(["2"])
-    == Error("Usage: gleam run -- <day> (available days: 1)")
-}
-
 pub fn invalid_day_test() {
   assert aoc_2026.run(["not-a-day"])
     == Error("Usage: gleam run -- <day> (available days: 1)")

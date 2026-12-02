@@ -4,22 +4,28 @@ import gleam/list
 import gleam/order
 import gleam/string
 
-pub fn solve(input: String) -> #(Int, Int) {
-  #(part_1(input), part_2(input))
+import common/types.{DayResult}
+
+type Frequency {
+  Frequency(number: Int, frequency: Int)
+}
+
+pub fn solve(input: String) -> types.DayResult {
+  DayResult(part_1(input), part_2(input))
 }
 
 pub fn part_1(input: String) -> Int {
   input
   |> parse_numbers
   |> count_frequencies
-  |> product_of_top_three(fn(a, b) { int.compare(b.1, a.1) })
+  |> product_of_top_three(fn(a, b) { int.compare(b.frequency, a.frequency) })
 }
 
 pub fn part_2(input: String) -> Int {
   input
   |> parse_numbers
   |> count_frequencies
-  |> product_of_top_three(fn(a, b) { int.compare(a.1, b.1) })
+  |> product_of_top_three(fn(a, b) { int.compare(a.frequency, b.frequency) })
 }
 
 fn parse_numbers(input: String) -> List(Int) {
@@ -43,11 +49,15 @@ fn count_frequencies(numbers: List(Int)) -> dict.Dict(Int, Int) {
 
 fn product_of_top_three(
   counts: dict.Dict(Int, Int),
-  compare_counts: fn(#(Int, Int), #(Int, Int)) -> order.Order,
+  compare_counts: fn(Frequency, Frequency) -> order.Order,
 ) -> Int {
   counts
   |> dict.to_list
+  |> list.map(fn(pair) {
+    let #(number, frequency) = pair
+    Frequency(number: number, frequency: frequency)
+  })
   |> list.sort(compare_counts)
   |> list.take(3)
-  |> list.fold(1, fn(product, pair) { product * pair.0 })
+  |> list.fold(1, fn(product, entry) { product * entry.number })
 }

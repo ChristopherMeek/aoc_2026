@@ -1,6 +1,8 @@
 import argv
 import common/input
+import common/types.{DayResult}
 import day_01/solution as day_01
+import day_02/solution as day_02
 import gleam/int
 import gleam/io
 import gleam/result
@@ -16,7 +18,17 @@ pub fn run(arguments: List(String)) -> Result(String, String) {
   case arguments {
     ["1"] -> {
       use text <- result.try(input.read("src/day_01/input.txt"))
-      let #(part_1, part_2) = day_01.solve(text)
+      let DayResult(part_one:, part_two:) = day_01.solve(text)
+      Ok(
+        "Part 1: "
+        <> int.to_string(part_one)
+        <> "\nPart 2: "
+        <> int.to_string(part_two),
+      )
+    }
+    ["2"] -> {
+      use text <- result.try(input.read("src/day_02/input.txt"))
+      let #(part_1, part_2) = day_02.solve(text)
       Ok(
         "Part 1: "
         <> int.to_string(part_1)
