@@ -3,6 +3,7 @@ import common/input
 import common/types.{DayResult}
 import day_01/solution as day_01
 import day_02/solution as day_02
+import day_03/solution as day_03
 import gleam/int
 import gleam/io
 import gleam/result
@@ -36,6 +37,16 @@ pub fn run(arguments: List(String)) -> Result(String, String) {
         <> int.to_string(part_2),
       )
     }
-    _ -> Error("Usage: gleam run -- <day> (available days: 1)")
+    ["3"] -> {
+      use text <- result.try(input.read("src/day_03/input.txt"))
+      let DayResult(part_one:, part_two:) = day_03.solve(text)
+      Ok(
+        "Part 1: "
+        <> int.to_string(part_one)
+        <> "\nPart 2: "
+        <> int.to_string(part_two),
+      )
+    }
+    _ -> Error("Usage: gleam run -- <day> (available days: 1, 2, 3)")
   }
 }
