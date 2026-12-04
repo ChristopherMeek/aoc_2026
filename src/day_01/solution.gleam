@@ -4,52 +4,48 @@ import gleam/int
 import gleam/list
 import gleam/order
 
-import common/enum.{frequencies}
-import common/types.{DayResult}
+import common/enum.{type Frequency, frequencies, to_frequencies}
+import common/types.{type DayResult, DayResult}
 
-type Frequency {
-  Frequency(number: Int, frequency: Int)
-}
-
-pub fn solve(input: String) -> types.DayResult {
+pub fn solve(input: String) -> DayResult {
   DayResult(part_1(input), part_2(input))
 }
 
 pub fn part_1(input: String) -> Int {
   input
-  |> parse_numbers
+  |> input.lines
+  |> input.to_ints
   |> frequencies
-  |> product_of_top_three(fn(a, b) { int.compare(b.frequency, a.frequency) })
+  |> product_of_first_three(by_frequency_descending)
 }
 
 pub fn part_2(input: String) -> Int {
   input
-  |> parse_numbers
-  |> frequencies
-  |> product_of_top_three(fn(a, b) { int.compare(a.frequency, b.frequency) })
-}
-
-fn parse_numbers(input: String) -> List(Int) {
-  input
   |> input.lines
-  |> list.map(fn(line) {
-    let assert Ok(value) = int.parse(line)
-    value
-  })
+  |> input.to_ints
+  |> frequencies
+  |> product_of_first_three(by_frequency_ascending)
 }
 
-fn product_of_top_three(
-  counts: dict.Dict(Int, Int),
-  compare_counts: fn(Frequency, Frequency) -> order.Order,
+fn product_of_first_three(
+  frequency_map: dict.Dict(Int, Int),
+  compare_frequencies: fn(Frequency(Int), Frequency(Int)) -> order.Order,
 ) -> Int {
-  counts
-  |> dict.to_list
-  |> list.map(fn(pair) {
-    let #(number, frequency) = pair
-    Frequency(number: number, frequency: frequency)
-  })
-  |> list.sort(compare_counts)
+  frequency_map
+  |> to_frequencies
+  |> list.sort(compare_frequencies)
   |> list.take(3)
-  |> list.map(fn(f) { f.number })
+  |> list.map(fn(f) { f.value })
   |> int.product
+}
+
+fn by_frequency_descending(
+  a: Frequency(Int),
+  b: Frequency(Int),
+) -> order.Order {
+  int.compare(b.frequency, a.frequency)
+}
+
+fn by_frequency_ascending(a: Frequency(Int), b: Frequency(Int)) -> order.Order {
+  int.compare(a.frequency, b.frequency)
 }

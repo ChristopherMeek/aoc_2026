@@ -1,3 +1,4 @@
+import gleam/int
 import gleam/list
 import gleam/result
 import gleam/string
@@ -13,4 +14,12 @@ pub fn lines(input: String) -> List(String) {
   input
   |> string.split("\n")
   |> list.map(string.trim)
+}
+
+pub fn to_ints(list: List(String)) -> List(Int) {
+  list
+  |> list.map(fn(line) {
+    let assert Ok(value) = int.parse(line)
+    value
+  })
 }
