@@ -1,5 +1,4 @@
 import common/input
-import gleam/dict
 import gleam/int
 import gleam/list
 import gleam/order
@@ -13,6 +12,7 @@ pub fn solve(input: String) -> DayResult {
     |> input.lines
     |> input.to_ints
     |> frequencies
+    |> to_frequencies
 
   DayResult(
     product_of_first_three(frequencies, by_frequency_descending),
@@ -21,11 +21,10 @@ pub fn solve(input: String) -> DayResult {
 }
 
 fn product_of_first_three(
-  frequency_map: dict.Dict(Int, Int),
+  frequency_map: List(Frequency(Int)),
   compare_frequencies: fn(Frequency(Int), Frequency(Int)) -> order.Order,
 ) -> Int {
   frequency_map
-  |> to_frequencies
   |> list.sort(compare_frequencies)
   |> list.take(3)
   |> list.map(fn(f) { f.value })
