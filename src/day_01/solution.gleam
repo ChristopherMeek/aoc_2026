@@ -8,23 +8,16 @@ import common/enum.{type Frequency, frequencies, to_frequencies}
 import common/types.{type DayResult, DayResult}
 
 pub fn solve(input: String) -> DayResult {
-  DayResult(part_1(input), part_2(input))
-}
+  let frequencies =
+    input
+    |> input.lines
+    |> input.to_ints
+    |> frequencies
 
-pub fn part_1(input: String) -> Int {
-  input
-  |> input.lines
-  |> input.to_ints
-  |> frequencies
-  |> product_of_first_three(by_frequency_descending)
-}
-
-pub fn part_2(input: String) -> Int {
-  input
-  |> input.lines
-  |> input.to_ints
-  |> frequencies
-  |> product_of_first_three(by_frequency_ascending)
+  DayResult(
+    product_of_first_three(frequencies, by_frequency_descending),
+    product_of_first_three(frequencies, by_frequency_ascending),
+  )
 }
 
 fn product_of_first_three(
