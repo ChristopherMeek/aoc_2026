@@ -28,7 +28,7 @@ pub fn run(programme: List(Instruction)) -> Int {
   |> list.fold(0, fn(acc, instruction) {
     case instruction {
       Instruction(Append, Some(value), _) -> acc * 10 + value
-      Instruction(Multiply, Some(_value), _) -> acc
+      Instruction(Multiply, Some(value), _) -> acc * value
       Instruction(Divide, Some(_value), _) -> acc
       Instruction(Replace, Some(_old), Some(_new)) -> acc
       Instruction(Octal, None, None) -> acc
