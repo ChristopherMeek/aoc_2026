@@ -1,6 +1,9 @@
 import common/types.{type DayResult, DayResult}
+import gleam/int
 import gleam/list
 import gleam/option.{type Option, None, Some}
+import gleam/result
+import gleam/string
 
 pub type Operation {
   Append
@@ -30,7 +33,11 @@ pub fn run(programme: List(Instruction)) -> Int {
       Instruction(Append, Some(value), _) -> acc * 10 + value
       Instruction(Multiply, Some(value), _) -> acc * value
       Instruction(Divide, Some(value), _) -> acc / value
-      Instruction(Replace, Some(_old), Some(_new)) -> acc
+      Instruction(Replace, Some(old), Some(new)) ->
+        int.to_string(acc)
+        |> string.replace(int.to_string(old), int.to_string(new))
+        |> int.parse
+        |> result.unwrap(0)
       Instruction(Octal, None, None) -> acc
       Instruction(Backspace, None, None) -> acc
       _ -> acc
