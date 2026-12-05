@@ -30,7 +30,7 @@ pub fn divide_test() {
     == 2
   assert run([
       Instruction(Append, Some(6), None),
-      Instruction(Divide, Some(0), None),
+      Instruction(Divide, Some(2), None),
     ])
     == 3
 }

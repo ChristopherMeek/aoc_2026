@@ -29,7 +29,7 @@ pub fn run(programme: List(Instruction)) -> Int {
     case instruction {
       Instruction(Append, Some(value), _) -> acc * 10 + value
       Instruction(Multiply, Some(value), _) -> acc * value
-      Instruction(Divide, Some(_value), _) -> acc
+      Instruction(Divide, Some(value), _) -> acc / value
       Instruction(Replace, Some(_old), Some(_new)) -> acc
       Instruction(Octal, None, None) -> acc
       Instruction(Backspace, None, None) -> acc
