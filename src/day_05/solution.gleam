@@ -40,7 +40,7 @@ pub fn run(programme: List(Instruction)) -> Int {
         |> result.unwrap(0)
       Instruction(Octal, None, None) ->
         int.to_base8(acc) |> int.parse |> result.unwrap(0)
-      Instruction(Backspace, None, None) -> acc
+      Instruction(Backspace, None, None) -> acc / 10
       _ -> acc
     }
   })
