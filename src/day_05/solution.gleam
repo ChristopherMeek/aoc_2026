@@ -38,7 +38,8 @@ pub fn run(programme: List(Instruction)) -> Int {
         |> string.replace(int.to_string(old), int.to_string(new))
         |> int.parse
         |> result.unwrap(0)
-      Instruction(Octal, None, None) -> acc
+      Instruction(Octal, None, None) ->
+        int.to_base8(acc) |> int.parse |> result.unwrap(0)
       Instruction(Backspace, None, None) -> acc
       _ -> acc
     }
