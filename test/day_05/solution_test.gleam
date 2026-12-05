@@ -1,8 +1,7 @@
-import gleam/option.{type Option, None, Some}
+import gleam/option.{None, Some}
 
 import day_05/solution.{
-  type Instruction, type Operation, Append, Backspace, Divide, Instruction,
-  Multiply, Octal, Replace, run, solve,
+  Append, Backspace, Divide, Instruction, Multiply, Octal, Replace, run,
 }
 
 pub fn append_test() {
