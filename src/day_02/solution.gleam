@@ -1,3 +1,4 @@
+import gleam/int
 import gleam/list
 import gleam/string
 
@@ -14,8 +15,8 @@ type Journey {
   Journey(position: Waypoint, distance: Int)
 }
 
-pub fn solve(input: String) -> #(Int, Int) {
-  #(part_1(input), part_2(input))
+pub fn solve(input: String) -> #(String, String) {
+  #(int.to_string(part_1(input)), int.to_string(part_2(input)))
 }
 
 pub fn part_1(input: String) -> Int {

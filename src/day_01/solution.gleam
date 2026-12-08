@@ -15,8 +15,8 @@ pub fn solve(input: String) -> DayResult {
     |> frequencies.to_list
 
   DayResult(
-    product_of_first_three(frequencies, by_frequency_descending),
-    product_of_first_three(frequencies, by_frequency_ascending),
+    int.to_string(product_of_first_three(frequencies, by_frequency_descending)),
+    int.to_string(product_of_first_three(frequencies, by_frequency_ascending)),
   )
 }
 

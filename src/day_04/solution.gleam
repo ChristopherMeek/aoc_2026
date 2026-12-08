@@ -5,7 +5,7 @@ import gleam/list.{Continue, Stop}
 import gleam/string
 
 pub fn solve(input: String) -> DayResult {
-  DayResult(part_1(input), part_2(input))
+  DayResult(int.to_string(part_1(input)), int.to_string(part_2(input)))
 }
 
 pub fn part_1(input: String) -> Int {

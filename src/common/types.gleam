@@ -1,3 +1,3 @@
 pub type DayResult {
-  DayResult(part_one: Int, part_two: Int)
+  DayResult(part_one: String, part_two: String)
 }

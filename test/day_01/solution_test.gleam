@@ -25,5 +25,5 @@ pub fn solve_test() {
 43
 76",
     )
-    == DayResult(part_one: 186_276, part_two: 193_050)
+    == DayResult(part_one: "186276", part_two: "193050")
 }
